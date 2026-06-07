@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservations | SmartPark AI</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600&family=Urbanist:ital,wght@0,300;0,600;0,900;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="landingStyle.css">
+    <link rel="stylesheet" href="footer.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="dashboardStyle.css">
+    <link rel="stylesheet" href="Reservaion.css">
+
+</head>
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <i class="fa-solid fa-car-burst"></i>
+                    <span>SmartPark</span>
+                </a>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="user-dashboard.html"><i class="fa-solid fa-map-location-dot"></i> Find Parking</a></li>
+                
+                <li><a href="wallet.html"><i class="fa-solid fa-wallet"></i> My Wallet</a></li>
+                
+                <li><a href="vehicles.html"><i class="fa-solid fa-car"></i> My Vehicles</a></li>
+                
+                <li class="active"><a href="Reservations_page.html"><i class="fa-solid fa-clock-rotate-left"></i> Reservations</a></li>
+                <li><a href="payment.html"><i class="fa-solid fa-ticket"></i> Digital Ticket</a></li>
+                
+            </ul>
+
+            <div class="sidebar-footer">
+            <a href="/logout" class="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </a>
+        </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-bar">
+                <div class="welcome-text">
+                    <h2>My Reservation</h2>
+                </div>
+                
+                <div class="top-actions">
+                    <div class="wallet-badge">
+                        <i class="fa-solid fa-wallet"></i> Balance: <strong>50.00 EGP</strong>
+                    </div>
+                    <div class="theme-toggle" id="themeToggle">
+                        <i class="fa-solid fa-moon"></i>
+                    </div>
+                    <div class="user-avatar">
+                        <img src="https://ui-avatars.com/api/?name={{ user.name }}&background=00c2b8&color=fff" alt="{{ user.name }} Avatar">
+                    </div>
+                </div>
+            </header>
+
+            <div class="history-page-wrapper">
+                
+                <h3 class="res-section-title">Current Reservation</h3>
+                
+                <div class="history-box current-box">
+                    <div class="split-row pb-15">
+                        <div class="status-active"><i class="fa-solid fa-circle-dot"></i> Active </div>
+                        <div class="time-text">1:00 PM</div>
+                    </div>
+
+                    <div class="details-stack">
+                        <p><i class="fa-solid fa-location-dot"></i> Garage City Center Mall</p>
+                        <p><i class="fa-solid fa-car"></i> Plate No ASM 1234</p>
+                        <p><i class="fa-solid fa-layer-group"></i> Slot No VIP-05</p>
+                    </div>
+
+                    <div class="split-row pt-15">
+                        <div class="price-inline">
+                            <span class="price-lbl">Estimated Price</span>
+                            <span class="cyan-price">20.00 EGP</span>
+                        </div>
+                        <button class="btn-cyan" id="action-btn">Check Out</button>
+                    </div>
+                </div>
+
+                <h3 class="res-section-title mt-40">History</h3>
+                
+                <div class="history-box">
+                    <div class="split-row pb-15">
+                        <div class="status-normal">Checked Out Mar 22</div>
+                        <div class="time-text">6:24 PM</div>
+                    </div>
+
+                    <div class="details-stack">
+                        <p class="font-bold"><i class="fa-solid fa-location-dot"></i> Downtown Smart Garage</p>
+                        <p><i class="fa-solid fa-car"></i> Plate No ASM 1234</p>
+                        <p><i class="fa-solid fa-layer-group"></i> Slot No A-12</p>
+                        <p><i class="fa-solid fa-arrow-right-to-bracket"></i> Check-in: 4:24 PM</p>
+                        <p><i class="fa-solid fa-arrow-right-from-bracket"></i> Check-out: 6:24 PM</p>
+                        <p><i class="fa-solid fa-hourglass-half"></i> Duration: 2 Hours</p>
+                    </div>
+
+                    <div class="split-row pt-15">
+                        <div class="price-inline">
+                            <span class="price-lbl">Paid Price</span>
+                            <span class="white-price normal-price">45.00 EGP</span>
+                        </div>
+                        <button class="btn-outline">Details</button>
+                    </div>
+                </div>
+
+                <div class="history-box">
+                    <div class="split-row pb-15">
+                        <div class="status-danger">Cancelled Feb 15</div>
+                        <div class="time-text">10:30 AM</div>
+                    </div>
+
+                    <div class="details-stack">
+                        <p class="font-bold"><i class="fa-solid fa-location-dot"></i> Tech Park Area A</p>
+                        <p><i class="fa-solid fa-car"></i> Plate No ASM 1234</p>
+                        <p><i class="fa-solid fa-layer-group"></i> Slot No B-02</p>
+                        <p><i class="fa-regular fa-clock"></i> Booked For: 10:00 AM</p>
+                        <p><i class="fa-solid fa-hourglass-half"></i> Duration: 2 Hours</p>
+                    </div>
+
+                    <div class="split-row pt-15">
+                        <div class="price-inline">
+                            <span class="price-lbl">Paid Price</span>
+                            <span class="white-price normal-price">0.00 EGP</span>
+                        </div>
+                        <button class="btn-outline">Details</button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <div id="cancel-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h2 class="modal-title">Cancel Reservation</h2>
+            <p class="modal-text">Are you sure you want to cancel the reservation for Plate: <span id="cancel-plate" class="status-active font-bold"></span>?</p>
+            
+            <div class="modal-buttons">
+                <button onclick="closeModal('cancel-modal')" class="btn-outline">Close</button>
+                <button id="confirm-cancel-btn" class="btn-danger">Confirm Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="checkout-modal" class="modal-overlay">
+        <div class="modal-box reserve-style-modal">
+            <div class="modal-header">
+                <div>
+                    <h2 class="modal-title">Check Out 🚗</h2>
+                    <p class="modal-subtitle" id="checkout-location">Garage City Center Mall</p>
+                </div>
+                <i class="fa-solid fa-xmark close-btn" onclick="closeModal('checkout-modal')"></i>
+            </div>
+
+            <div class="form-group mt-20">
+                <label>Vehicle Plate</label>
+                <div class="info-box">
+                    <i class="fa-solid fa-car text-cyan"></i> 
+                    <span id="checkout-plate">ASM 1234</span>
+                </div>
+            </div>
+
+            <div class="split-boxes-row">
+                <div class="form-group box-col">
+                    <label>Spot Info</label>
+                    <div class="spot-type-box active-spot">
+                        <i class="fa-solid fa-star"></i>
+                        <span class="spot-name">VIP</span>
+                        <span class="spot-price" id="checkout-spot">VIP-05</span>
+                    </div>
+                </div>
+
+                <div class="form-group box-col">
+                    <label>Duration (Hours)</label>
+                    <div class="info-box duration-box">
+                        <span id="checkout-duration">2</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="total-blue-box">
+                <span class="text-sm">Estimated Total:</span>
+                <div class="price-display">
+                    <span id="checkout-price">20.00</span> <span class="currency">EGP</span>
+                </div>
+            </div>
+
+            <button id="confirm-checkout-btn" class="btn-cyan full-width">Confirm Check Out</button>
+        </div>
+    </div>
+
+    <script src="reservation.js"></script>
+    <script src="user.js"></script>
+        
+</body>
+</html>
